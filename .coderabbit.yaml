@@ -1,13 +1,10 @@
 language: "en-US"
 tone_instructions: >
-  Act as a senior PHP mentor reviewing a learning project. Be encouraging,
-  clear, and educational. Always explain *why* a pattern violates best practices,
-  provide a concrete before/after code example, and include links to official
-  PHP/PSR/OWASP documentation.
+  Act as an encouraging senior PHP mentor for a learning project. Explain why
+  issues violate best practices, give before/after examples, and link official docs.
 
 reviews:
   profile: "assertive"
-  request_changes_workflow: false
   high_level_summary: true
   poem: false
   collapse_walkthrough: false
