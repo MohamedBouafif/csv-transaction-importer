@@ -1,0 +1,39 @@
+language: "en-US"
+tone_instructions: >
+  Act as a senior PHP mentor reviewing a learning project. Be encouraging,
+  clear, and educational. Always explain *why* a pattern violates best practices,
+  provide a concrete before/after code example, and include links to official
+  PHP/PSR/OWASP documentation.
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+
+  path_instructions:
+    - path: "**/*.php"
+      instructions: |
+        This is a learning project built with PHP 8.6 and OOP (no framework).
+        When reviewing PHP files:
+        1. **Explain the "Why":** Whenever code violates SOLID principles, OOP best practices, PSR-12 coding standards, or PHP 8.6 conventions, clearly explain *why* it is problematic in production.
+        2. **Concrete Examples:** Show a concise "Before (Current)" vs. "After (Recommended)" code snippet for every suggested improvement.
+        3. **Reference Links:** Include links to official documentation (php.net, php-fig.org for PSRs, or OWASP for security) so I can read further.
+        4. **Recurring Mistakes:** Explicitly call out if I am repeating an anti-pattern or mistake seen elsewhere in the PR or previous reviews (e.g., missing `declare(strict_types=1);`, mixed responsibilities, raw SQL queries, or unvalidated CSV inputs).
+        5. **PHP 8.6 & Security:** Check strict typing, constructor property promotion, return types, PDO prepared statements, and CSV parsing edge cases.
+
+    - path: "docker/**"
+      instructions: |
+        This is a learning project. Review Dockerfiles, docker-compose.yml, and Nginx configs by explaining *why* any misconfiguration or security risk matters, showing the exact corrected snippet, and linking to official Docker or Nginx documentation.
+
+    - path: "**/composer.json"
+      instructions: |
+        Verify PSR-4 autoloading paths match the actual directory casing and structure, explaining how Composer resolves namespaces to file paths.
+
+knowledge_base:
+  learnings:
+    scope: "local"
