@@ -14,6 +14,9 @@ services:
     # This sets the default working directory inside the container (similar to opening a terminal and running cd /var/www).
     working_dir: /var/www/
 
+    # Running composer install
+    command: ["sh", "-c", "composer install --no-interaction && exec php-fpm"]
+
     # Code Synchronization : This creates a bind mount—a live two-way link between a folder on your computer and a folder inside the container
     # => saving a file in the code editor updates it inside the container immediately.
     # => installing packages inside the container also updates adds these folders to the machine
