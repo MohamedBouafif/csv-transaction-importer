@@ -1,0 +1,39 @@
+name: csv-importer
+services:
+  app:
+    build:
+      # Sets the build directory to the current folder (I have to run docker commands under /docker)
+      context: ./
+      # Looks for a file named dockerfile inside that context directory.
+      dockerfile: dockerfile
+    container_name: csv-importer-app
+
+    #Ensures Nginx restarts automatically if it stops.
+    restart: always
+
+    # This sets the default working directory inside the container (similar to opening a terminal and running cd /var/www).
+    working_dir: /var/www/
+
+    # Running composer install
+    command: ["sh", "-c", "composer install --no-interaction && exec php-fpm"]
+
+    # Code Synchronization : This creates a bind mount—a live two-way link between a folder on your computer and a folder inside the container
+    # => saving a file in the code editor updates it inside the container immediately.
+    # => installing packages inside the container also updates adds these folders to the machine
+    volumes:
+      - ../src:/var/www
+    
+  nginx:
+    image: nginx:1.19-alpine
+    container_name: csv-importer-nginx
+    restart: always
+
+    # Maps port 8006 on my host machine (localhost:8006) to port 80 inside the Nginx container.
+    ports:
+      - "8006:80"
+    volumes:
+      # Mounts the exact same ../src code folder into Nginx at /var/www
+      - ../src:/var/www
+
+      # Mounts the local ./nginx folder (containing .conf file) over Nginx's default configuration directory inside the container.
+      - ./nginx:/etc/nginx/conf.d
