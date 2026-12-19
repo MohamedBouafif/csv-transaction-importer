@@ -33,7 +33,7 @@ services:
       - "8006:80"
     volumes:
       # Mounts the exact same ../src code folder into Nginx at /var/www
-      - ../src:/var/www
+      - ../src/public:/var/www/public
 
       # Mounts the local ./nginx folder (containing .conf file) over Nginx's default configuration directory inside the container.
       - ./nginx:/etc/nginx/conf.d
