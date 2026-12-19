@@ -12,6 +12,4 @@ $router->get(route: "/customer", params: [App\Controllers\CustomerController::cl
     ->post(route: "/customer", params: [App\Controllers\CustomerController::class, "transactions"]);
 
 
-$PDO = App\DB::run();
-
 $router->resolve(uri: $_SERVER["REQUEST_URI"]);
