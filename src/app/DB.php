@@ -21,7 +21,7 @@ class DB
             $_ENV['DATABASE_DRIVER'],
             $_ENV['HOST'],
             $_ENV['PORT'],
-            $_ENV['DB_NAME'],
+            $_ENV['MYSQL_DATABASE'],
             $_ENV['CHARSET']
         );
 
@@ -38,7 +38,7 @@ class DB
             self::$pdo = new \PDO(
                 dsn: $dsn,
                 username: $_ENV['DB_USER_NAME'],
-                password: $_ENV['DB_PASSWORD'],
+                password: $_ENV['MYSQL_ROOT_PASSWORD'],
                 options: $mergedOptions
             );
         } catch (\PDOException $e) {
