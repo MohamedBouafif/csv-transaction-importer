@@ -37,3 +37,18 @@ services:
 
       # Mounts the local ./nginx folder (containing .conf file) over Nginx's default configuration directory inside the container.
       - ./nginx:/etc/nginx/conf.d
+  
+  db:
+    image: mysql:8.0
+    container_name: csv-importer-db
+    volumes:
+      - ./storage/mysql:/var/lib/mysql
+    restart: always
+    env_file:
+      - ../src/.env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+    ports:
+      - "127.0.0.1:13306:3306"
+
