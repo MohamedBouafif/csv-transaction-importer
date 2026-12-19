@@ -41,7 +41,7 @@ class Router
 
     public function handleNotFoundRoutes(string $url, string $requestMethod): void
     {
-        if (!array_key_exists($url, $this->routes[$requestMethod])) {
+        if (!array_key_exists($url, $this->routes[$requestMethod] ?? [])) {
             http_response_code(404);
             echo '404 Not Found';
             exit;
