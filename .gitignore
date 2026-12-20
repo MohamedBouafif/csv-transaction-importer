@@ -1,2 +1,4 @@
 # Composer dependencies
 /src/vendor/
+/src/.env
+/docker/storage

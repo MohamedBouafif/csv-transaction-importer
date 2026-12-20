@@ -33,7 +33,19 @@ services:
       - "8006:80"
     volumes:
       # Mounts the exact same ../src code folder into Nginx at /var/www
-      - ../src:/var/www
+      - ../src/public:/var/www/public
 
       # Mounts the local ./nginx folder (containing .conf file) over Nginx's default configuration directory inside the container.
       - ./nginx:/etc/nginx/conf.d
+  
+  db:
+    image: mysql:8.0
+    container_name: csv-importer-db
+    volumes:
+      - ./storage/mysql:/var/lib/mysql
+    restart: always
+    env_file:
+      - ../src/.env
+    ports:
+      - "127.0.0.1:13306:3306"
+
