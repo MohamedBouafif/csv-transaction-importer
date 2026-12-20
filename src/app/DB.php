@@ -37,8 +37,8 @@ class DB
         try {
             self::$pdo = new \PDO(
                 dsn: $dsn,
-                username: $_ENV['DB_USER_NAME'],
-                password: $_ENV['MYSQL_ROOT_PASSWORD'],
+                username: $_ENV['MYSQL_USER'],
+                password: $_ENV['MYSQL_PASSWORD'],
                 options: $mergedOptions
             );
         } catch (\PDOException $e) {
